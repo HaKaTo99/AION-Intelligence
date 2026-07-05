@@ -1,0 +1,1997 @@
+/* 
+ * AION Super-GUI AI - Design System
+ * Default: Light Mode | Toggle: Dark Mode (.dark-mode)
+ * Integrates premium glassmorphism, responsive grids, and high-fidelity micro-interactions.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    /* Font Families */
+    --font-primary: 'Outfit', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+
+    /* Theme Transition */
+    --transition-speed: 0.3s;
+    --transition-curve: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Light Mode Tokens (Default) */
+    --bg-main: linear-gradient(135deg, #f5f7fc 0%, #e4ecfa 100%);
+    --bg-panel: rgba(255, 255, 255, 0.7);
+    --bg-panel-solid: #ffffff;
+    --border-color: rgba(226, 232, 240, 0.8);
+    --border-glow: rgba(99, 102, 241, 0.15);
+    
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    
+    --accent-primary: #6366f1; /* Indigo */
+    --accent-primary-glow: rgba(99, 102, 241, 0.3);
+    --accent-secondary: #0d9488; /* Teal */
+    --accent-secondary-glow: rgba(13, 148, 136, 0.3);
+    --accent-creative: #ec4899; /* Pink */
+    --accent-creative-glow: rgba(236, 72, 153, 0.3);
+
+    --shadow-sm: 0 2px 8px rgba(99, 102, 241, 0.05);
+    --shadow-md: 0 8px 30px rgba(99, 102, 241, 0.08);
+    --shadow-lg: 0 15px 40px rgba(99, 102, 241, 0.12);
+    
+    --glass-blur: 16px;
+    --glass-border: rgba(255, 255, 255, 0.6);
+    
+    /* Code Lab Theme - Light */
+    --code-bg: #f8fafc;
+    --code-text: #0f172a;
+}
+
+.dark-mode {
+    /* Dark Mode / Holographic Cyberpunk Tokens */
+    --bg-main: radial-gradient(circle at 50% 50%, #0d0f21 0%, #060713 100%);
+    --bg-panel: rgba(13, 16, 37, 0.65);
+    --bg-panel-solid: #0d1025;
+    --border-color: rgba(255, 255, 255, 0.07);
+    --border-glow: rgba(168, 85, 247, 0.3);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #64748b;
+    
+    --accent-primary: #a855f7; /* Purple Neon */
+    --accent-primary-glow: rgba(168, 85, 247, 0.5);
+    --accent-secondary: #06b6d4; /* Cyan Neon */
+    --accent-secondary-glow: rgba(6, 182, 212, 0.5);
+    --accent-creative: #f43f5e; /* Rose Neon */
+    --accent-creative-glow: rgba(244, 63, 94, 0.5);
+
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.7);
+    
+    --glass-blur: 24px;
+    --glass-border: rgba(255, 255, 255, 0.05);
+
+    /* Code Lab Theme - Dark */
+    --code-bg: #090b14;
+    --code-text: #38bdf8;
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow: hidden;
+    transition: background var(--transition-speed) var(--transition-curve);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Layout Grid */
+.aion-container {
+    display: grid;
+    grid-template-rows: 60px 1fr 100px;
+    grid-template-columns: 260px 1fr 340px;
+    grid-template-areas: 
+        "header header header"
+        "sidebar-left main sidebar-right"
+        "sidebar-left actionbar sidebar-right";
+    height: 100vh;
+    width: 100vw;
+    transition: grid-template-columns var(--transition-speed) var(--transition-curve),
+                grid-template-rows var(--transition-speed) var(--transition-curve);
+}
+
+/* Glassmorphism Panel Base */
+.glass-panel {
+    background: var(--bg-panel);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-speed) var(--transition-curve);
+}
+
+.glass-panel:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-glow);
+}
+
+/* 🔝 Toolbar Atas (Command Ribbon) */
+.command-ribbon {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-creative) 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px var(--accent-primary-glow);
+    font-weight: 700;
+    color: white;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.brand-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, var(--accent-primary), var(--accent-creative));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.search-bar-container {
+    flex: 0 1 450px;
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 16px 8px 40px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    outline: none;
+    transition: all var(--transition-speed) var(--transition-curve);
+}
+
+.search-input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 10px var(--accent-primary-glow);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.mode-selector {
+    display: flex;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.dark-mode .mode-selector {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.mode-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+    color: var(--text-primary);
+}
+
+.mode-btn.active {
+    background: var(--bg-panel-solid);
+    color: var(--accent-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ai-status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.25);
+    padding: 6px 12px;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.dark-mode .ai-status-indicator {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-secondary);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent-secondary-glow);
+}
+
+.status-dot.thinking {
+    background-color: var(--accent-primary);
+    box-shadow: 0 0 8px var(--accent-primary-glow);
+    animation: pulse 1.5s infinite alternate;
+}
+
+.status-dot.generating {
+    background-color: var(--accent-creative);
+    box-shadow: 0 0 8px var(--accent-creative-glow);
+    animation: pulse 1s infinite alternate;
+}
+
+.theme-toggle-btn, .header-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover, .header-icon-btn:hover {
+    background: var(--accent-primary);
+    color: white;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 12px var(--accent-primary-glow);
+}
+
+/* 🧭 Sidebar Kiri (Navigation Dock) */
+.navigation-dock {
+    grid-area: sidebar-left;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 15px;
+    z-index: 90;
+}
+
+.nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    padding-left: 10px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.nav-item i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: var(--text-primary);
+    transform: translateX(4px);
+}
+
+.dark-mode .nav-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, var(--accent-primary-glow) 0%, rgba(99, 102, 241, 0.05) 100%);
+    color: var(--accent-primary);
+    border-color: var(--border-glow);
+    box-shadow: var(--shadow-sm);
+}
+
+.avatar-section {
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.dark-mode .avatar-section {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.avatar-container {
+    position: relative;
+    width: 48px;
+    height: 48px;
+}
+
+.ai-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+    padding: 2px;
+    box-shadow: 0 0 10px var(--accent-primary-glow);
+}
+
+.ai-avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: var(--bg-panel-solid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.avatar-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 14px;
+    height: 14px;
+    background-color: var(--accent-secondary);
+    border: 2.5px solid var(--bg-panel-solid);
+    border-radius: 50%;
+}
+
+.avatar-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.avatar-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.avatar-status {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* 💬 Area Tengah (Interactive Canvas) */
+.interactive-canvas-area {
+    grid-area: main;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.canvas-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.tab-btn {
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background: rgba(0, 0, 0, 0.03);
+    color: var(--text-primary);
+}
+
+.dark-mode .tab-btn:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn.active {
+    color: var(--accent-primary);
+    background: var(--bg-panel-solid);
+    box-shadow: var(--shadow-sm);
+}
+
+.canvas-content-container {
+    flex: 1;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.canvas-pane {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+}
+
+.canvas-pane.active {
+    display: flex;
+}
+
+/* Chat Canvas Pane */
+.chat-pane {
+    justify-content: space-between;
+}
+
+.chat-history {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.message-bubble {
+    display: flex;
+    gap: 14px;
+    max-width: 85%;
+    animation: slideUp 0.3s ease;
+}
+
+.message-bubble.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message-bubble.ai {
+    align-self: flex-start;
+}
+
+.message-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+.message-bubble.user .message-avatar {
+    background: linear-gradient(135deg, var(--accent-secondary) 0%, #0284c7 100%);
+    color: white;
+}
+
+.message-bubble.ai .message-avatar {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-creative) 100%);
+    color: white;
+}
+
+.message-body {
+    background: var(--bg-panel-solid);
+    border: 1px solid var(--border-color);
+    padding: 14px 18px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.message-bubble.user .message-body {
+    border-top-right-radius: 2px;
+}
+
+.message-bubble.ai .message-body {
+    border-top-left-radius: 2px;
+}
+
+.code-block-header {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    font-family: var(--font-mono);
+    display: flex;
+    justify-content: space-between;
+}
+
+.code-block {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 12px;
+    border-radius: 0 0 8px 8px;
+    border: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    overflow-x: auto;
+    margin: 8px 0;
+    white-space: pre;
+}
+
+/* Visualization Canvas Pane */
+.visual-pane {
+    background: var(--bg-panel-solid);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.visual-canvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.03) 0%, rgba(13, 148, 136, 0.03) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Data Canvas Pane (Spreadsheet Grid) */
+.data-pane {
+    background: var(--bg-panel-solid);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    overflow: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.data-table th, .data-table td {
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    text-align: left;
+}
+
+.data-table th {
+    background: rgba(0, 0, 0, 0.02);
+    font-weight: 600;
+}
+
+.dark-mode .data-table th {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Reasoning Canvas Pane */
+.reasoning-pane {
+    background: var(--bg-panel-solid);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.reasoning-step {
+    border-left: 3px solid var(--accent-primary);
+    padding-left: 16px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.reasoning-step::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    position: absolute;
+    left: -7px;
+    top: 5px;
+    box-shadow: 0 0 8px var(--accent-primary-glow);
+}
+
+.reasoning-step-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.reasoning-step-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* 📊 Sidebar Kanan (Insight Dock) */
+.insight-dock {
+    grid-area: sidebar-right;
+    border-left: 1px solid var(--border-color);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    z-index: 90;
+}
+
+.insight-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.insight-card {
+    background: var(--bg-panel-solid);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+}
+
+.insight-card:hover {
+    border-color: var(--border-glow);
+}
+
+/* References styling */
+.reference-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.reference-item:last-child {
+    border-bottom: none;
+}
+
+.ref-num {
+    background: var(--accent-primary-glow);
+    color: var(--accent-primary);
+    font-weight: 600;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+.ref-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ref-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.ref-link {
+    font-size: 0.75rem;
+    color: var(--accent-primary);
+    text-decoration: none;
+}
+
+/* Knowledge graph mini view */
+.mini-graph-container {
+    height: 120px;
+    position: relative;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px dashed var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dark-mode .mini-graph-container {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* 🔻 Panel Bawah (Action Bar) */
+.action-bar-container {
+    grid-area: actionbar;
+    padding: 0 20px 20px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    z-index: 100;
+}
+
+.input-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: var(--bg-panel-solid);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 6px 14px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 15px var(--accent-primary-glow);
+}
+
+.action-btn-group {
+    display: flex;
+    gap: 4px;
+}
+
+.bar-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bar-icon-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-primary);
+}
+
+.dark-mode .bar-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.chat-text-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 12px;
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.chat-send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-creative) 100%);
+    color: white;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px var(--accent-primary-glow);
+    transition: all 0.2s ease;
+}
+
+.chat-send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px var(--accent-primary-glow);
+}
+
+/* Quick Action Chips */
+.quick-action-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-top: 4px;
+    scrollbar-width: none;
+}
+
+.quick-action-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.quick-chip {
+    padding: 6px 12px;
+    background: var(--bg-panel-solid);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.quick-chip:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    background: var(--accent-primary-glow);
+}
+
+/* 🎨 Adaptive Modes Layout Adjustments */
+
+/* 1. FOCUS MODE */
+.focus-layout {
+    grid-template-columns: 0px 1fr 0px;
+}
+.focus-layout .navigation-dock,
+.focus-layout .insight-dock {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    padding: 0;
+    border: none;
+}
+.focus-layout .insight-dock {
+    transform: translateX(100%);
+}
+
+/* 2. CREATIVE MODE Accent adjustments */
+.creative-layout {
+    --accent-primary: var(--accent-creative);
+    --accent-primary-glow: var(--accent-creative-glow);
+}
+
+/* 3. WORKSPACE MODE (Left Doc structure visible) */
+/* .workspace-layout {
+    Kept default columns
+} */
+
+/* 4. COLLABORATIVE MODE (Right pane expands with user cursors) */
+/* .collaborative-layout {
+    Styling adjustments for real-time widgets
+} */
+
+/* Code Lab editor mockup styles */
+.code-editor-mockup {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    background: var(--code-bg);
+    overflow: hidden;
+}
+
+.editor-header {
+    background: rgba(0, 0, 0, 0.03);
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dark-mode .editor-header {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.file-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.editor-body {
+    flex: 1;
+    display: flex;
+}
+
+.line-numbers {
+    padding: 16px 12px;
+    border-right: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-align: right;
+    user-select: none;
+}
+
+.editor-textarea {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 16px;
+    color: var(--code-text);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    resize: none;
+}
+
+/* Knowledge Graph Canvas Styling */
+.graph-canvas-container {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.02) 0%, rgba(236, 72, 153, 0.02) 100%);
+    position: relative;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.canvas-overlay-ctrl {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--bg-panel-solid);
+    border: 1px solid var(--border-color);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+    z-index: 10;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
+    100% {
+        transform: scale(1.1);
+        opacity: 1;
+        box-shadow: 0 0 12px var(--accent-primary-glow);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scrollbar customizations */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 3px;
+    opacity: 0.5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* SVG Node and Connectors */
+.graph-node {
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.graph-node:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0px 0px 8px var(--accent-primary));
+}
+
+.graph-link {
+    stroke: var(--text-muted);
+    stroke-opacity: 0.3;
+    stroke-width: 1.5;
+    transition: stroke-opacity 0.2s ease;
+}
+
+.graph-link.active {
+    stroke: var(--accent-primary);
+    stroke-opacity: 0.8;
+    stroke-width: 2.5;
+}
+
+/* ============================================================
+ * ⚙️ AION FORGE — Model Creation Module Styles
+ * Tema: Metalik Hitam + Neon Biru/Ungu Plasma
+ * ============================================================ */
+
+/* Forge-specific CSS Custom Properties (override saat aktif) */
+.forge-active-theme {
+    --forge-bg: linear-gradient(145deg, #080c18 0%, #0d0f1f 50%, #080c18 100%);
+    --forge-panel: rgba(8, 12, 26, 0.85);
+    --forge-border: rgba(59, 130, 246, 0.25);
+    --forge-glow-blue: rgba(59, 130, 246, 0.6);
+    --forge-glow-purple: rgba(139, 92, 246, 0.6);
+    --forge-neon-blue: #3b82f6;
+    --forge-neon-purple: #8b5cf6;
+    --forge-neon-cyan: #22d3ee;
+    --forge-neon-orange: #f97316;
+    --forge-text: #e2e8f0;
+    --forge-text-dim: #94a3b8;
+}
+
+/* Forge full-screen override layout */
+.forge-view-container {
+    display: grid;
+    grid-template-columns: 280px 1fr 300px;
+    grid-template-rows: 1fr 56px;
+    gap: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #080c18 0%, #0d0f1f 50%, #080c18 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Forge sparks ambient background */
+.forge-view-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Forge Left Panel — Model Builder */
+.forge-left-panel {
+    border-right: 1px solid rgba(59, 130, 246, 0.15);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    position: relative;
+    z-index: 1;
+    background: rgba(5, 8, 20, 0.6);
+    backdrop-filter: blur(20px);
+}
+
+.forge-panel-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #3b82f6;
+    font-weight: 700;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.forge-panel-title::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #3b82f6;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #3b82f6;
+    flex-shrink: 0;
+    animation: pulse 2s infinite alternate;
+}
+
+/* Model Type Selector */
+.forge-model-type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.forge-model-type-btn {
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    background: rgba(59, 130, 246, 0.05);
+    color: #94a3b8;
+    font-family: var(--font-primary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.forge-model-type-btn .btn-icon {
+    font-size: 1.4rem;
+}
+
+.forge-model-type-btn:hover {
+    border-color: #3b82f6;
+    color: #e2e8f0;
+    background: rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+    transform: translateY(-2px);
+}
+
+.forge-model-type-btn.selected {
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.18);
+    color: #93c5fd;
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.25), inset 0 0 10px rgba(59, 130, 246, 0.05);
+}
+
+/* Parameter Sliders */
+.forge-param-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.forge-param-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.forge-param-label span:last-child {
+    color: #3b82f6;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.forge-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(59, 130, 246, 0.15);
+    outline: none;
+    cursor: pointer;
+}
+
+.forge-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #3b82f6;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+}
+
+.forge-range::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.9);
+}
+
+/* Dataset Source Toggle */
+.forge-dataset-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.forge-ds-chip {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #64748b;
+    background: transparent;
+    font-family: var(--font-primary);
+}
+
+.forge-ds-chip.active {
+    background: rgba(139, 92, 246, 0.2);
+    border-color: #8b5cf6;
+    color: #c4b5fd;
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.2);
+}
+
+/* Build Actions */
+.forge-action-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.forge-btn-primary {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    color: white;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.forge-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(59, 130, 246, 0.5);
+}
+
+.forge-btn-primary:active {
+    transform: translateY(0);
+}
+
+.forge-btn-primary.training {
+    animation: forgeTrainPulse 2s infinite;
+}
+
+.forge-btn-secondary {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    background: transparent;
+    color: #93c5fd;
+    font-family: var(--font-primary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.forge-btn-secondary:hover {
+    background: rgba(59, 130, 246, 0.08);
+    border-color: #3b82f6;
+}
+
+/* Forge Center — Architecture Canvas */
+.forge-center-canvas {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.forge-canvas-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 8, 20, 0.4);
+    flex-shrink: 0;
+}
+
+.forge-canvas-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.forge-live-badge {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    animation: liveBlip 2s infinite;
+}
+
+.forge-canvas-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.forge-ctrl-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    background: rgba(59, 130, 246, 0.06);
+    color: #94a3b8;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: var(--font-primary);
+    transition: all 0.2s ease;
+}
+
+.forge-ctrl-btn:hover {
+    color: #e2e8f0;
+    border-color: rgba(59, 130, 246, 0.4);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+/* Architecture Diagram Area */
+.forge-arch-diagram {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.forge-arch-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Draggable Architecture Nodes */
+.arch-node {
+    cursor: grab;
+    filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.3));
+    transition: filter 0.2s ease;
+}
+
+.arch-node:hover {
+    filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.7));
+    cursor: grab;
+}
+
+.arch-node:active {
+    cursor: grabbing;
+}
+
+.arch-node-rect {
+    transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.arch-node:hover .arch-node-rect {
+    fill-opacity: 0.4;
+}
+
+.arch-edge {
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+    animation: dashFlow 3s linear infinite;
+    stroke-opacity: 0.5;
+    transition: stroke-opacity 0.2s ease;
+}
+
+.arch-edge.data-flow {
+    stroke-dasharray: none;
+    stroke-width: 2;
+    stroke-opacity: 0.7;
+}
+
+/* Training Progress Overlay */
+.forge-training-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(5, 8, 20, 0.92);
+    border-top: 1px solid rgba(59, 130, 246, 0.2);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    backdrop-filter: blur(10px);
+    transform: translateY(100%);
+    transition: transform 0.4s var(--transition-curve);
+}
+
+.forge-training-overlay.visible {
+    transform: translateY(0);
+}
+
+.training-epoch-label {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.training-epoch-label span {
+    color: #22d3ee;
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+
+.training-progress-bar-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.training-progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #22d3ee);
+    background-size: 200% 100%;
+    border-radius: 3px;
+    animation: shimmerBar 2s linear infinite;
+    transition: width 0.5s ease;
+}
+
+/* Forge Right Panel — Insights & Metrics */
+.forge-right-panel {
+    border-left: 1px solid rgba(59, 130, 246, 0.15);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+    background: rgba(5, 8, 20, 0.6);
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+}
+
+.forge-right-tabs {
+    display: flex;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.12);
+    flex-shrink: 0;
+}
+
+.forge-right-tab {
+    flex: 1;
+    padding: 10px 8px;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-family: var(--font-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.forge-right-tab:hover {
+    color: #94a3b8;
+}
+
+.forge-right-tab.active {
+    color: #3b82f6;
+    border-bottom-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.04);
+}
+
+.forge-right-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Metrics Cards */
+.forge-metric-card {
+    background: rgba(10, 14, 30, 0.7);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.forge-metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.forge-metric-name {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.forge-metric-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: #e2e8f0;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.forge-metric-unit {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 400;
+}
+
+.forge-metric-delta {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.forge-metric-delta.up {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.1);
+}
+
+.forge-metric-delta.down {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+}
+
+/* SVG Chart — Loss Curve */
+.forge-chart-container {
+    background: rgba(10, 14, 30, 0.7);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.forge-chart-title {
+    font-size: 0.72rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.forge-chart-legend {
+    display: flex;
+    gap: 12px;
+    font-size: 0.68rem;
+    color: #64748b;
+}
+
+.forge-chart-legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.forge-mini-chart {
+    width: 100%;
+    height: 80px;
+}
+
+/* Model comparison cards */
+.forge-compare-card {
+    background: rgba(10, 14, 30, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.forge-compare-card.new-model {
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.forge-compare-card.new-model::before {
+    content: 'NEW';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.forge-model-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+}
+
+.forge-model-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.forge-stat-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.forge-stat-label {
+    font-size: 0.7rem;
+    color: #64748b;
+    width: 60px;
+    flex-shrink: 0;
+}
+
+.forge-stat-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.forge-stat-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+}
+
+.forge-stat-pct {
+    font-size: 0.7rem;
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    width: 32px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* Deploy Section */
+.forge-deploy-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.forge-deploy-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(10, 14, 30, 0.5);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.forge-deploy-option:hover {
+    border-color: rgba(59, 130, 246, 0.3);
+    background: rgba(59, 130, 246, 0.06);
+}
+
+.forge-deploy-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.forge-deploy-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.forge-deploy-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.forge-deploy-desc {
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+/* Forge Bottom Bar — Control Console */
+.forge-bottom-bar {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(59, 130, 246, 0.15);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 12px;
+    background: rgba(3, 5, 14, 0.8);
+    backdrop-filter: blur(20px);
+    position: relative;
+    z-index: 2;
+}
+
+.forge-control-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.forge-ctrl-action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+    color: #94a3b8;
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.forge-ctrl-action:hover {
+    background: rgba(59, 130, 246, 0.08);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #e2e8f0;
+}
+
+.forge-ctrl-action.train-btn {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: #93c5fd;
+}
+
+.forge-ctrl-action.train-btn:hover {
+    background: rgba(59, 130, 246, 0.22);
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.3);
+}
+
+.forge-ctrl-action.integrate-btn {
+    background: rgba(139, 92, 246, 0.12);
+    border-color: rgba(139, 92, 246, 0.4);
+    color: #c4b5fd;
+}
+
+.forge-ctrl-action.integrate-btn:hover {
+    background: rgba(139, 92, 246, 0.22);
+    box-shadow: 0 0 16px rgba(139, 92, 246, 0.3);
+}
+
+/* Forge Real-time Log Console */
+.forge-log-console {
+    flex: 1;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #4ade80;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    opacity: 0.8;
+}
+
+.forge-log-console .log-prefix {
+    color: #3b82f6;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.forge-log-console .log-warn {
+    color: #facc15;
+}
+
+.forge-log-console .log-error {
+    color: #f87171;
+}
+
+/* Spark particles animation */
+.forge-spark {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkFly 1.5s ease-out forwards;
+    z-index: 100;
+}
+
+/* Forge sandbox mode overlay */
+.forge-sandbox-badge {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(249, 115, 22, 0.12);
+    border: 1px solid rgba(249, 115, 22, 0.35);
+    color: #fdba74;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 8px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ============================================================
+ * Keyframe Animations for Forge
+ * ============================================================ */
+
+@keyframes forgeTrainPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35); }
+    50%       { box-shadow: 0 4px 30px rgba(59, 130, 246, 0.65), 0 0 40px rgba(139, 92, 246, 0.3); }
+}
+
+@keyframes shimmerBar {
+    0%   { background-position: 200% center; }
+    100% { background-position: -200% center; }
+}
+
+@keyframes dashFlow {
+    to { stroke-dashoffset: -20; }
+}
+
+@keyframes liveBlip {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+}
+
+@keyframes sparkFly {
+    0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--spark-dx), var(--spark-dy)) scale(0); }
+}
+
+@keyframes nodeAppear {
+    from { opacity: 0; transform: scale(0.5); }
+    to   { opacity: 1; transform: scale(1); }
+}
+/* Chat Resizer */
+.chat-resizer {
+    height: 12px;
+    margin: 4px 0;
+    cursor: ns-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+    border-radius: 6px;
+    z-index: 10;
+}
+.chat-resizer:hover, .chat-resizer.dragging {
+    background: rgba(99, 102, 241, 0.15); /* accent-primary-glow */
+}
+.dark-mode .chat-resizer:hover, .dark-mode .chat-resizer.dragging {
+    background: rgba(168, 85, 247, 0.2);
+}
+.resizer-handle {
+    width: 40px;
+    height: 4px;
+    background: var(--border-color);
+    border-radius: 2px;
+    transition: background 0.2s ease;
+}
+.chat-resizer:hover .resizer-handle, .chat-resizer.dragging .resizer-handle {
+    background: var(--accent-primary);
+}

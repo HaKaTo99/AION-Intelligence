@@ -1,0 +1,29 @@
+# ==========================================
+# AION Intelligence - Master Configuration
+# ==========================================
+# File ini menjadi sumber kebenaran tunggal (Single Source of Truth)
+# untuk semua koneksi Model AI (VRAM) dan Database Lokal.
+# Backend FastAPI (config.py) akan membaca file ini secara otomatis.
+
+servers:
+  # Konfigurasi LLM Logika & Teks
+  vllm_text:
+    url: "http://127.0.0.1:8001/v1"
+    model: "Qwen/Qwen2.5-72B-Instruct-GPTQ-Int4"
+  
+  # Konfigurasi Vision-Language Model (VLM) untuk memproses gambar/webcam
+  vllm_vision:
+    url: "http://127.0.0.1:8002/v1"
+    model: "Qwen/Qwen2.5-VL-7B-Instruct"
+  
+  # Konfigurasi Generator Gambar, Video, 3D
+  comfyui:
+    url: "http://127.0.0.1:8188"
+  
+  # Konfigurasi RAG Vector Database
+  qdrant:
+    url: "http://127.0.0.1:6333"
+
+agents:
+  # Model spesifik untuk eksekusi Code Lab
+  code_model: "Qwen/CodeQwen1.5-7B-Chat"

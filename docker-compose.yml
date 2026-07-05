@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  # Profile: CORE (Minimal untuk menjalankan antarmuka dan router)
+  aion-backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+    volumes:
+      - ./aion_config.yaml:/app/aion_config.yaml
+    profiles:
+      - core
+      - all
+
+  aion-frontend:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    profiles:
+      - core
+      - all
+
+  # Profile: MEMORY (Untuk RAG dan Knowledge Graph)
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    profiles:
+      - memory
+      - all
+
+  # Profile: LLM (Untuk inferensi Teks lokal via vLLM)
+  vllm-server:
+    image: vllm/vllm-openai:latest
+    ports:
+      - "8001:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    command: --model qwen/Qwen-3.6-7B --max-model-len 4096
+    profiles:
+      - llm
+      - all
+
+volumes:
+  qdrant_data:

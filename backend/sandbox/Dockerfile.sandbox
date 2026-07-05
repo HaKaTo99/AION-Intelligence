@@ -1,0 +1,21 @@
+# AION Intelligence - Ephemeral Code Sandbox Image
+# Build command: docker build -t aion_sandbox_image -f Dockerfile.sandbox .
+
+# Gunakan base image Python 3.11 versi slim yang sangat ringan (< 150MB)
+FROM python:3.11-slim
+
+# Buat pengguna non-root agar eksekusi tidak memiliki hak administrator
+RUN useradd -m aion_user
+
+# (Opsional) Install library dasar untuk eksekusi script data science/umum
+RUN pip install --no-cache-dir numpy pandas math
+
+# Ganti ke user non-root
+USER aion_user
+
+# Set working directory ke folder sandbox khusus
+WORKDIR /sandbox
+
+# Catatan Keamanan:
+# Image ini SENGAJA TIDAK MENYERTAKAN perangkat jaringan seperti wget/curl.
+# Akses jaringan akan sepenuhnya diblokir oleh `--network none` saat `docker run` dijalankan.

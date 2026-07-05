@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AION — Super-GUI AI Generasi Baru</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+    <div class="aion-container workspace-layout">
+        
+        <!-- 🔝 Toolbar Atas (Command Ribbon) -->
+        <header class="command-ribbon glass-panel">
+            <div class="brand-section">
+                <div class="brand-logo">A</div>
+                <h1 class="brand-name">AION</h1>
+            </div>
+
+            <div class="search-bar-container">
+                <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" class="search-input" placeholder="Cari dokumen, kode, atau perintah di AION...">
+            </div>
+
+            <div class="mode-selector">
+                <button class="mode-btn" data-mode="focus" title="Fokus tanpa gangguan">Focus</button>
+                <button class="mode-btn" data-mode="creative" title="Visual & Kreatif">Creative</button>
+                <button class="mode-btn active" data-mode="workspace" title="Manajemen Proyek & Dokumen">Workspace</button>
+                <button class="mode-btn" data-mode="collaborative" title="Kolaborasi Tim Real-time">Collaborative</button>
+            </div>
+
+            <div class="header-actions">
+                <div class="ai-status-indicator" id="ai-status">
+                    <span class="status-dot" id="status-dot"></span>
+                    <span id="status-text">AION Active</span>
+                </div>
+                <button class="theme-toggle-btn" id="theme-toggle" title="Ubah Tema"><i class="fa-solid fa-moon"></i></button>
+                <button class="header-icon-btn" id="btn-header-link" title="Koneksi Integrasi"><i class="fa-solid fa-link"></i></button>
+                <button class="header-icon-btn" id="btn-header-settings" title="Pengaturan"><i class="fa-solid fa-gear"></i></button>
+            </div>
+        </header>
+
+        <!-- 🧭 Sidebar Kiri (Navigation Dock) -->
+        <aside class="navigation-dock glass-panel">
+            <div class="nav-group">
+                <div class="nav-title">Pusat Kendali</div>
+                <a class="nav-item active" data-view="workspace">
+                    <i><i class="fa-solid fa-folder"></i></i> Workspace
+                </a>
+                <a class="nav-item" data-view="creative">
+                    <i><i class="fa-solid fa-palette"></i></i> Creative Studio
+                </a>
+                <a class="nav-item" data-view="codelab">
+                    <i><i class="fa-solid fa-code"></i></i> Code Lab
+                </a>
+                <a class="nav-item" data-view="graph">
+                    <i><i class="fa-solid fa-network-wired"></i></i> Knowledge Graph
+                </a>
+                <a class="nav-item" data-view="team">
+                    <i><i class="fa-solid fa-users"></i></i> Team Hub
+                </a>
+                <a class="nav-item" data-view="forge" style="margin-top: 4px; border: 1px solid rgba(59,130,246,0.25); background: rgba(59,130,246,0.05);">
+                    <i><i class="fa-solid fa-gear"></i></i> AION Forge
+                </a>
+            </div>
+
+            <div class="nav-group" style="margin-top: 20px;">
+                <div class="nav-title">Memori & Riwayat</div>
+                <a class="nav-item history-item" style="font-size: 0.85rem; padding: 8px 12px; color: var(--text-muted);">
+                    <i class="fa-solid fa-message"></i> Optimasi Garuda V1
+                </a>
+                <a class="nav-item history-item" style="font-size: 0.85rem; padding: 8px 12px; color: var(--text-muted);">
+                    <i class="fa-solid fa-message"></i> Desain UI Studio
+                </a>
+            </div>
+
+            <div class="avatar-section">
+                <div class="avatar-container">
+                    <div class="ai-avatar">
+                        <div class="ai-avatar-inner"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    </div>
+                    <div class="avatar-badge"></div>
+                </div>
+                <div class="avatar-info">
+                    <span class="avatar-name">AION Engine</span>
+                    <span class="avatar-status">Adaptif & Aktif</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- <i class="fa-solid fa-message"></i> Area Tengah (Interactive Canvas & Chat) -->
+        <main class="interactive-canvas-area">
+            
+            <!-- Dynamic Navigation Tabs inside Canvas -->
+            <div class="canvas-tabs">
+                <button class="tab-btn active" data-tab="summary">Summary</button>
+                <button class="tab-btn" data-tab="detail">Detail</button>
+                <button class="tab-btn" data-tab="canvas">Canvas</button>
+                <button class="tab-btn" data-tab="data">Data</button>
+                <button class="tab-btn" data-tab="reasoning">Reasoning</button>
+            </div>
+
+            <!-- Viewport Content Container where JS injects current views -->
+            <div class="canvas-content-container" id="canvas-content-container">
+                <!-- Injected dynamically by app.js -->
+            </div>
+
+            <!-- Resizer untuk ekspansi/collapse panel -->
+            <div class="chat-resizer" id="chat-resizer" title="Geser ke atas/bawah untuk menyesuaikan ukuran">
+                <div class="resizer-handle"></div>
+            </div>
+
+            <!-- Multimodal obrolan yang selalu aktif di bawah tab tetapi di atas input -->
+            <div class="glass-panel" id="chat-panel" style="border-radius: 16px; padding: 16px; display: flex; flex-direction: column; flex: none; height: 350px; min-height: 150px; border: 1px solid var(--accent-primary-glow); box-shadow: 0 8px 32px rgba(0,0,0,0.15);">
+                <div class="chat-history" id="chat-history">
+                    <!-- Obrolan dirender di sini secara dinamis -->
+                </div>
+            </div>
+
+        </main>
+
+        <!-- <i class="fa-solid fa-chart-column"></i> Sidebar Kanan (Insight Dock) -->
+        <aside class="insight-dock glass-panel">
+            <div class="insight-section">
+                <div class="section-header">
+                    <span class="section-title">Informasi Percakapan</span>
+                    <span style="font-size: 0.8rem; color: var(--accent-primary);">Aktif</span>
+                </div>
+                <div class="insight-card">
+                    <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Topik: Garuda V1 DB</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">Menggunakan model penalaran campuran Qwen + DeepSeek. Fokus pada efisiensi pembersihan string JSONL.</div>
+                </div>
+            </div>
+
+            <div class="insight-section">
+                <div class="section-header">
+                    <span class="section-title">Referensi Terkait</span>
+                </div>
+                <div class="insight-card" id="references-container">
+                    <!-- Referensi dirender di sini -->
+                </div>
+            </div>
+
+            <div class="insight-section">
+                <div class="section-header">
+                    <span class="section-title">Knowledge Graph Mini</span>
+                </div>
+                <div class="insight-card" id="mini-graph" style="padding: 10px; min-height: 140px;">
+                    <!-- Mini Graph SVG SVG -->
+                </div>
+            </div>
+
+            <div class="insight-section">
+                <div class="section-header">
+                    <span class="section-title">Reasoning Map</span>
+                </div>
+                <div class="insight-card" id="reasoning-map-container">
+                    <!-- Reasoning steps -->
+                </div>
+            </div>
+
+            <div class="insight-section" style="margin-top: auto;">
+                <div class="insight-card" style="background: linear-gradient(135deg, var(--accent-primary-glow) 0%, rgba(255,255,255,0.02) 100%);">
+                    <div style="font-weight: bold; font-size: 0.85rem; margin-bottom: 4px; color: var(--accent-primary);"><i class="fa-solid fa-brain"></i> Memori AI</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Mengingat preferensi Herman: Menggunakan Bahasa Indonesia untuk keluaran, menyukai tema gradasi violet, dan memprioritaskan debugging PowerShell.</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 🔻 Panel Bawah (Action Bar & Chat Input) -->
+        <footer class="action-bar-container">
+            <div style="display: flex; flex-direction: column; width: 100%; gap: 6px;">
+                <div class="input-wrapper">
+                    <!-- Hidden inputs for AION physical bindings -->
+                    <input type="file" id="aion-file-uploader" hidden multiple>
+                    <video id="aion-webcam-feed" hidden autoplay></video>
+                    <canvas id="aion-webcam-canvas" hidden></canvas>
+
+                    <div class="action-btn-group">
+                        <button class="bar-icon-btn" id="btn-upload-file" title="Unggah File"><i class="fa-solid fa-paperclip"></i></button>
+                        <button class="bar-icon-btn" id="btn-webcam" title="Live Vision (Webcam)"><i class="fa-solid fa-camera"></i></button>
+                        <button class="bar-icon-btn" id="btn-mic" title="Masukan Suara"><i class="fa-solid fa-microphone"></i></button>
+                        <button class="bar-icon-btn" id="btn-draw" title="Buat Gambar"><i class="fa-solid fa-palette"></i></button>
+                    </div>
+                    
+                    <input type="text" id="chat-text-input" class="chat-text-input" placeholder="Tanyakan apa saja kepada AION atau ketik '/' untuk aksi cepat...">
+                    
+                    <button id="chat-send-btn" class="chat-send-btn" title="Kirim">
+                        <span><i class="fa-solid fa-rocket"></i></span>
+                    </button>
+                </div>
+                
+                <!-- Quick Command Chips -->
+                <div class="quick-action-bar">
+                    <button class="quick-chip" data-cmd="/summarize"><i class="fa-solid fa-chart-column"></i> /summarize</button>
+                    <button class="quick-chip" data-cmd="/visualize"><i class="fa-solid fa-network-wired"></i> /visualize</button>
+                    <button class="quick-chip" data-cmd="/code"><i class="fa-solid fa-code"></i> /code</button>
+                    <button class="quick-chip" data-cmd="/translate"><i class="fa-solid fa-globe"></i> /translate</button>
+                    <button class="quick-chip" data-cmd="/forge" style="border-color: rgba(59,130,246,0.4); color: #3b82f6; background: rgba(59,130,246,0.06);"><i class="fa-solid fa-gear"></i> /forge</button>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Application Script Files -->
+    <script src="js/mockData.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/aion_state.js"></script>
+    <script src="js/aion_core.js"></script>
+    <script src="js/aion_chat.js"></script>
+    <script src="js/aion_forge.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
